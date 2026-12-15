@@ -49,19 +49,23 @@ resource "aws_subnet" "private" {
     Name = "private-${var.az[count.index]}"
   }
 }
-
+locals {
+  nat_count = var.single_nat ? 1 : length(var.az)
+}
 
 resource "aws_eip" "nat" {
+  count  = local.nat_count
   domain = "vpc"
 
   tags = {
-    Name = "nat-eip"
+    Name = "nat-eip-${count.index}"
   }
 }
 
 resource "aws_nat_gateway" "nat" {
-  allocation_id = aws_eip.nat.id
-  subnet_id     = aws_subnet.public[0].id
+  count         = local.nat_count
+  allocation_id = aws_eip.nat[count.index].id
+  subnet_id     = aws_subnet.public[count.index].id
   tags = {
     Name = "nat-gw"
   }
