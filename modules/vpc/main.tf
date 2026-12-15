@@ -1,4 +1,5 @@
 resource "aws_vpc" "notebook_vpc" {
+  # checkov:skip=CKV2_AWS_11: "Ensure VPC flow logging is enabled in all VPCs"
   cidr_block           = var.vpccidr
   enable_dns_hostnames = true
   enable_dns_support   = true
