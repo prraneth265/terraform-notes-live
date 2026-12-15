@@ -27,10 +27,10 @@ output "nat" {
 
 output "private_route_table_ids" {
   description = "private route table IDS"
-  value = [aws_route_table.private.id]
+  value       = [aws_route_table.private.id]
 }
 
 output "public_route_table_ids" {
   description = "public route table IDS"
-  value = [aws_route_table.public.id]
+  value       = [aws_route_table.public.id]
 }

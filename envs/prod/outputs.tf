@@ -27,10 +27,10 @@ output "nat" {
 
 output "private_route_table_ids" {
   description = "private route table IDS"
-  value = module.vpc.private_route_table_ids
+  value       = module.vpc.private_route_table_ids
 }
 
 output "public_route_table_ids" {
   description = "public route table IDS"
-  value = module.vpc.public_route_table_ids
+  value       = module.vpc.public_route_table_ids
 }
