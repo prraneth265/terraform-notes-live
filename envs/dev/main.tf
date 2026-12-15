@@ -5,4 +5,5 @@ module "vpc" {
   az            = var.az
   publicsubnet  = var.publicsubnet
   privatesubnet = var.privatesubnet
+  single_nat    = var.single_nat
 }

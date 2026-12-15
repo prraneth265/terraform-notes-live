@@ -14,3 +14,9 @@ variable "publicsubnet" {
 variable "privatesubnet" {
   type = list(string)
 }
+
+variable "single_nat" {
+  type        = bool
+  description = "true = one NAT for all AZs (dev), false = one NAT per AZ (prod)"
+  default     = false
+}
