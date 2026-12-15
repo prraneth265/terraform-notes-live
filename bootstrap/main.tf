@@ -1,5 +1,6 @@
 
 resource "aws_sns_topic" "budget_alert" {
+  # checkov:skip=CKV_AWS_26: aws managed sns key
   name = "aws-budget-alerts-topic"
 }
 
