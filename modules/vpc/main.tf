@@ -6,7 +6,13 @@ resource "aws_vpc" "notebook_vpc" {
     Name = "note_vpc"
   }
 }
+resource "aws_default_security_group" "vpc_sec" {
 
+  vpc_id = aws_vpc.notebook_vpc.id
+  tags = {
+    Name = "default-sg"
+  }
+}
 
 resource "aws_internet_gateway" "myig" {
   vpc_id = aws_vpc.notebook_vpc.id
