@@ -17,20 +17,26 @@ output "privatesubnet" {
 }
 
 output "eip" {
-  value = aws_eip.nat.public_ip
+  value = aws_eip.nat[*].public_ip
 }
 
 output "nat" {
-  value = aws_nat_gateway.nat.id
+  value = aws_nat_gateway.nat[*].id
 }
 
 
-output "private_route_table_ids" {
-  description = "private route table IDS"
-  value       = [aws_route_table.private.id]
-}
 
 output "public_route_table_ids" {
   description = "public route table IDS"
   value       = [aws_route_table.public.id]
+}
+
+output "private_route_table_ids" {
+  description = "private route table IDs"
+  value       = aws_route_table.private[*].id
+}
+
+output "s3_endpoint_id" {
+  description = "S3 gateway endpoint ID (null if disabled)"
+  value       = try(aws_vpc_endpoint.s3_gateway[0].id, null)
 }
