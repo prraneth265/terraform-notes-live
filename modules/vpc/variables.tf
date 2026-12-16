@@ -20,3 +20,9 @@ variable "single_nat" {
   description = "true = one NAT for all AZs (dev), false = one NAT per AZ (prod)"
   default     = true
 }
+
+variable "enable_s3_endpoint" {
+  type        = bool
+  default     = true
+  description = "hb"
+}
