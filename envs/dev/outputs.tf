@@ -29,6 +29,11 @@ output "private_route_table_ids" {
   description = "private route table IDS"
   value       = module.vpc.private_route_table_ids
 }
+output "alb_sg" {
+  value = module.sg.alb_sg
+}
 
-
+output "ec2_sg" {
+  value = module.sg.ec2_sg
+}
 

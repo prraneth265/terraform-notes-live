@@ -1,10 +1,7 @@
-terraform {
-  required_version = ">= 1.14"
+output "alb_sg" {
+  value = aws_security_group.alb_sg.id
+}
 
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = "~> 6.0"
-    }
-  }
+output "ec2_sg" {
+  value = aws_security_group.ec2_sg.id
 }
