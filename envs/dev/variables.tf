@@ -24,5 +24,23 @@ variable "single_nat" {
 variable "enable_s3_endpoint" {
   type        = bool
   default     = true
-  description = "hb"
+  description = "Create the S3 gateway endpoint"
+}
+
+
+
+variable "app_port" {
+  description = "Port the backend EC2 application listens on"
+  type        = number
+  default     = 80
+}
+
+variable "https" {
+  type        = number
+  description = "port number for alb https"
+}
+
+variable "http" {
+  type        = number
+  description = "port number for alb http"
 }

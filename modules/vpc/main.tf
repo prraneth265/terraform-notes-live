@@ -55,6 +55,10 @@ locals {
   nat_count = var.single_nat ? 1 : length(var.az)
 }
 
+
+
+
+
 resource "aws_eip" "nat" { # creating eip for nat 1 or 2 depens on nat_count
   count  = local.nat_count # taking from input from local.nat_count 
   domain = "vpc"
@@ -88,11 +92,11 @@ resource "aws_route_table" "public" {
 }
 
 resource "aws_route_table" "private" {
-  count  = local.nat_count
+  count  = local.nat_count # false 1 
   vpc_id = aws_vpc.notebook_vpc.id
   route {
     cidr_block     = "0.0.0.0/0"
-    nat_gateway_id = aws_nat_gateway.nat[count.index].id
+    nat_gateway_id = aws_nat_gateway.nat[count.index].id # only 1 nat so private route connected to nat 
   }
 
   tags = {
@@ -100,8 +104,8 @@ resource "aws_route_table" "private" {
   }
 }
 
-resource "aws_route_table_association" "private" {
-  count          = length(var.privatesubnet)          # 2 subnets 
+resource "aws_route_table_association" "private" {    # subnet assocation
+  count          = length(var.privatesubnet)          #  if we hahve priavte 2 it was 0 and 1 
   subnet_id      = aws_subnet.private[count.index].id # 2 private 1a and private 1b
   route_table_id = aws_route_table.private[var.single_nat ? 0 : count.index].id
   # both private subnets associate; single_nat true = both use RT 0, false = subnet i uses RT i
